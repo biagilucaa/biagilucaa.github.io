@@ -9,12 +9,18 @@
   <link rel="canonical" href="https://biagilucaa.github.io/">
   <meta name="robots" content="index,follow">
 
+  <!-- Favicon (SVG inline - Luca Biagi 'LB.') -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1815'/%3E%3Ctext x='16' y='21.5' font-family='%22Onest%22, system-ui, sans-serif' font-size='13' font-weight='800' fill='%23f6f3ed' text-anchor='middle'%3ELB%3Ctspan fill='%23ab703d'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
   <!-- Open Graph / Social -->
   <meta property="og:title" content="Luca Biagi — Biotechnology Student &amp; Research Intern">
   <meta property="og:description" content="Luca Biagi, Biotechnology BSc student at UPO and research intern at CAAD. Explore research experience, laboratory skills and education.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://biagilucaa.github.io/">
   <meta property="og:site_name" content="Luca Biagi">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -106,11 +112,34 @@
       <a href="#" class="font-heading text-lg font-extrabold tracking-tight text-foreground">
         Luca Biagi<span class="text-[var(--accent-color)]">.</span>
       </a>
-      <nav aria-label="Main navigation" class="flex items-center gap-5 text-sm font-medium text-muted-foreground sm:gap-7">
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main navigation" class="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
         <a href="#research" class="transition-colors hover:text-foreground">Research</a>
         <a href="#toolkit" class="transition-colors hover:text-foreground">Toolkit</a>
         <a href="#education" class="transition-colors hover:text-foreground">Education</a>
-        <a href="#contact" class="rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 sm:text-sm">
+        <a href="#contact" class="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-toggle" type="button" class="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden" aria-label="Toggle menu" aria-expanded="false">
+        <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path id="menu-path-1" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16" />
+          <path id="menu-path-2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16" />
+          <path id="menu-path-3" stroke-linecap="round" stroke-linejoin="round" d="M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden border-b border-border bg-background px-6 py-4 md:hidden">
+      <nav class="flex flex-col gap-4 text-base font-medium text-muted-foreground">
+        <a href="#research" class="py-1 transition-colors hover:text-foreground">Research</a>
+        <a href="#toolkit" class="py-1 transition-colors hover:text-foreground">Toolkit</a>
+        <a href="#education" class="py-1 transition-colors hover:text-foreground">Education</a>
+        <a href="#contact" class="inline-block rounded-full bg-primary px-5 py-2.5 text-center text-sm font-semibold text-primary-foreground">
           Contact
         </a>
       </nav>
@@ -207,7 +236,7 @@
         </div>
       </div>
 
-      <!-- Languages -->
+            <!-- Languages -->
       <div class="mx-auto mt-14 grid max-w-6xl gap-10 border-t border-black/10 pt-14 md:grid-cols-[0.75fr_1.25fr]">
         <div>
           <h3 class="font-heading text-2xl font-bold tracking-tight">Languages</h3>
@@ -218,7 +247,12 @@
               <span class="font-medium">Italian</span>
               <span class="text-sm text-muted-foreground">Native</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-black/10">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-black/10"
+                 role="progressbar"
+                 aria-label="Italian proficiency"
+                 aria-valuenow="100"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
               <div class="h-full w-full rounded-full bg-[var(--accent-color)]"></div>
             </div>
           </div>
@@ -227,12 +261,18 @@
               <span class="font-medium">English</span>
               <span class="text-sm text-muted-foreground">B2 — Upper Intermediate</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-black/10">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-black/10"
+                 role="progressbar"
+                 aria-label="English proficiency"
+                 aria-valuenow="70"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
               <div class="h-full w-[70%] rounded-full bg-[var(--accent-color)]"></div>
             </div>
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- 03 / Education -->
@@ -308,7 +348,47 @@
   </footer>
 
   <script>
+    // Update footer year
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', !isExpanded);
+      mobileMenu.classList.toggle('hidden');
+
+      if (!isExpanded) {
+        // Change to 'X' (close icon)
+        menuIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        `;
+      } else {
+        // Change back to hamburger
+        menuIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 18h16" />
+        `;
+      }
+    });
+
+    // Close mobile menu when a link is clicked
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 18h16" />
+        `;
+      });
+    });
   </script>
 
 </body>
