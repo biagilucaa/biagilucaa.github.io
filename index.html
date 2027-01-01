@@ -31,7 +31,7 @@
         "name": "Luca Biagi — Biotechnology Student & Research Intern",
         "description": "Luca Biagi, Biotechnology BSc student at UPO and research intern at CAAD. Explore research experience, laboratory skills and education.",
         "url": "https://biagilucaa.github.io/",
-        "dateModified": "2026-12-31T15:00:00.000Z"
+        "dateModified": "2027-01-01T12:00:00.000Z"
       },
       {
         "@type": "Person",
@@ -95,13 +95,32 @@
     h1, h2, h3, h4, h5, h6 {
       font-family: "Onest", ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+        border: none !important;
+      }
+      .bg-muted {
+        background: #f6f3ed !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
   </style>
 </head>
 
 <body class="min-h-screen bg-background text-foreground antialiased">
 
-    <!-- Header / Navigation -->
-  <header class="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md">
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md print:hidden">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-12">
       <a href="#" class="font-heading text-lg font-extrabold tracking-tight text-foreground">
         Luca Biagi<span class="text-[var(--accent-color)]">.</span>
@@ -116,11 +135,11 @@
       </nav>
     </div>
   </header>
-  
+
   <main class="min-h-screen bg-background text-foreground">
     <!-- Hero -->
     <section class="relative overflow-hidden border-b border-border px-6 py-24 md:px-12 md:py-36">
-      <div class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[var(--accent-color)] opacity-15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[var(--accent-color)] opacity-15 blur-3xl print:hidden"></div>
       <div class="relative mx-auto max-w-6xl">
         <p class="mb-6 text-xs font-bold uppercase tracking-[0.28em] text-muted-foreground">
           MEDICAL BIOTECHNOLOGY · TRANSLATIONAL RESEARCH
@@ -131,15 +150,15 @@
         <p class="mt-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
           BSc student in Biotechnology at Università del Piemonte Orientale and Undergraduate Research Intern at CAAD, Novara.
         </p>
-        <div class="mt-10 flex flex-wrap gap-4">
+        <div class="mt-10 flex flex-wrap gap-4 print:hidden">
           <a class="rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition-transform hover:-translate-y-1"
              href="https://www.linkedin.com/in/biagiluca/" target="_blank" rel="noopener noreferrer">
             View LinkedIn ↗
           </a>
-          <a class="rounded-full border border-border px-7 py-3.5 font-semibold transition-colors hover:bg-muted"
-             href="mailto:biagi.luca.05@gmail.com">
-            Email me
-          </a>
+          <button type="button" onclick="window.print()"
+             class="rounded-full border border-border px-7 py-3.5 font-semibold transition-colors hover:bg-muted">
+            Save as PDF ↓
+          </button>
         </div>
       </div>
     </section>
@@ -266,7 +285,7 @@
           <p class="mt-3 max-w-xl text-muted-foreground">
             For research collaborations, opportunities or a conversation about biotechnology.
           </p>
-                    <div class="mt-6 space-y-4">
+          <div class="mt-6 space-y-4">
             <div>
               <p class="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Academic &amp; Research</p>
               <a class="mt-0.5 block break-words font-medium underline underline-offset-4 transition-colors hover:text-[var(--accent-color)]"
@@ -289,9 +308,8 @@
               </a>
             </div>
           </div>
-
         </div>
-        <a class="rounded-full bg-primary px-7 py-3.5 text-center font-semibold text-primary-foreground transition-transform hover:-translate-y-1"
+        <a class="rounded-full bg-primary px-7 py-3.5 text-center font-semibold text-primary-foreground transition-transform hover:-translate-y-1 print:hidden"
            href="https://www.linkedin.com/in/biagiluca/" target="_blank" rel="noopener noreferrer">
           Connect on LinkedIn ↗
         </a>
@@ -299,12 +317,12 @@
     </section>
   </main>
 
-  <footer class="border-t border-border bg-background">
+  <footer class="border-t border-border bg-background print:hidden">
     <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <a href="https://biagilucaa.github.io/" class="font-heading text-base font-extrabold text-foreground">
         Luca Biagi<span class="text-[var(--accent-color)]">.</span>
       </a>
-      <p>© <span id="year">2026</span> Luca Biagi</p>
+      <p>© <span id="year">2027</span> Luca Biagi</p>
     </div>
   </footer>
 
